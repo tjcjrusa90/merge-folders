@@ -1,0 +1,28 @@
+##this merges one directory into another. I will be using this to manage new music and movie files on my 
+bank deposit box hard drive.
+
+#include <iostream>
+#include <filesystem>
+
+namespace fs = std::filesystem: :copy_file
+	//this is a significant header for file management systems
+
+void merge_folders(const fs:: ##path & source##, const fs:: ##path & destination##) {
+	//Create a new destination if the folder does not exist. I may edit this later to have it provide you this option
+	
+	if (!fs::exists(destination)) {
+		 fs::create_directories(destination);
+	}
+	
+	for (const auto& entry: fs::directory_iterator(source)) {
+		 const auto& path = entry.path();
+		 auto dest_path = destination / path.filename();
+		 
+		 try {
+			//this is what moves the file
+			fs::rename(path, dest_path);
+		}cath (constant fs::filesystem_error& e) {
+			std::crr << "Error merging" << path << ":" <<e.what() << std::
+		}
+	}
+}
